@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "RentalCarApp",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "RentalCarApp", "--launch-profile", "http"],
+      "port": 5028
+    }
+  ]
+}

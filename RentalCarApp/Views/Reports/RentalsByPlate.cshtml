@@ -1,0 +1,21 @@
+@using System.Data
+@model DataTable
+@{
+    ViewData["Title"] = "Rental History by Plate";
+}
+
+<h3>2. Rental History by Plate</h3>
+
+<form method="get" class="row g-2 mb-3" style="max-width: 500px">
+    <div class="col">
+        <input type="text" name="plateNo" value="@ViewBag.PlateNo" class="form-control" placeholder="Plate No (for example 34 ABC)" required />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+</form>
+
+@if (ViewBag.PlateNo != null)
+{
+    <partial name="_ReportTable" model="Model" />
+}

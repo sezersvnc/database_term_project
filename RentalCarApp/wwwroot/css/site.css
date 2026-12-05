@@ -1,0 +1,382 @@
+/* ============================================
+   Car Rental - theme
+   asphalt grey + road line yellow, Bahnschrift font (comes with Windows)
+   ============================================ */
+
+:root {
+    --asphalt: #1f2328;
+    --asphalt-2: #2b3036;
+    --line: #f2b705;
+    --paper: #f6f5f1;
+    --ink: #1f2328;
+    --muted: #6b6f76;
+    --border: #dedbd2;
+    --plate-blue: #1f4fb4;
+    --ok: #2f7d4f;
+    --stop: #b23a2e;
+    --sign: "Bahnschrift", "DIN Alternate", "Arial Narrow", sans-serif;
+}
+
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 15px;
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: var(--sign);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+/* ---------- page layout: sidebar + main ---------- */
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 232px;
+    flex-shrink: 0;
+    background: var(--asphalt);
+    color: #d7d9dc;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* dashed yellow road line on the right side of the menu */
+.sidebar::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 3px;
+    height: 100%;
+    background-image: repeating-linear-gradient(to bottom, var(--line) 0 18px, transparent 18px 34px);
+}
+
+.sidebar-brand {
+    padding: 22px 20px 10px;
+    text-decoration: none;
+}
+
+.side-group {
+    font-family: var(--sign);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8a8f96;
+    margin: 18px 20px 6px;
+}
+
+.side-link {
+    display: block;
+    padding: 7px 20px 7px 17px;
+    color: #d7d9dc;
+    text-decoration: none;
+    border-left: 3px solid transparent;
+}
+
+.side-link:hover {
+    background: var(--asphalt-2);
+    color: #fff;
+}
+
+.side-link.active {
+    border-left-color: var(--line);
+    background: var(--asphalt-2);
+    color: #fff;
+    font-weight: 600;
+}
+
+.side-link.admin {
+    color: var(--line);
+}
+
+.side-user {
+    margin-top: auto;
+    padding: 16px 20px;
+    border-top: 1px solid #353a41;
+    font-size: 13px;
+}
+
+.side-user b {
+    color: #fff;
+}
+
+.side-user a {
+    color: var(--line);
+    text-decoration: none;
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 28px 32px;
+}
+
+/* small screens: menu goes to the top */
+@media (max-width: 900px) {
+    .app { flex-direction: column; }
+    .sidebar { width: auto; height: auto; position: static; }
+    .sidebar::after { display: none; }
+    .side-nav { display: flex; flex-wrap: wrap; padding: 0 10px 10px; }
+    .side-group { display: none; }
+    .side-link { border-left: none; border-bottom: 3px solid transparent; padding: 6px 10px; }
+    .side-link.active { border-bottom-color: var(--line); }
+    .main { padding: 20px 16px; }
+    /* wide tables scroll inside themselves, not the whole page */
+    .main .table { display: block; overflow-x: auto; white-space: nowrap; }
+}
+
+/* ---------- licence plate logo ---------- */
+
+.plate {
+    display: inline-flex;
+    align-items: stretch;
+    background: #fff;
+    border: 2px solid #111;
+    border-radius: 6px;
+    overflow: hidden;
+    font-family: var(--sign);
+    font-weight: 700;
+    color: #111;
+    line-height: 1;
+}
+
+.plate-tr {
+    background: var(--plate-blue);
+    color: #fff;
+    font-size: 10px;
+    padding: 0 5px 4px;
+    display: flex;
+    align-items: flex-end;
+}
+
+.plate-text {
+    padding: 6px 10px;
+    font-size: 19px;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+}
+
+/* small plate used in the lists */
+.plate-sm { border-width: 1.5px; border-radius: 4px; }
+.plate-sm .plate-text { font-size: 13px; padding: 3px 7px; }
+.plate-sm .plate-tr { font-size: 8px; padding: 0 3px 3px; }
+
+.plate-lg .plate-text { font-size: 42px; padding: 10px 24px; }
+.plate-lg .plate-tr { font-size: 16px; padding: 0 10px 8px; }
+.plate-lg { border-width: 3px; border-radius: 10px; }
+
+/* ---------- tables ---------- */
+
+.table {
+    background: #fff;
+    --bs-table-border-color: var(--border);
+}
+
+/* the views use table-dark for the header, we make it light */
+.table-dark,
+.table-secondary {
+    --bs-table-bg: #ebe8df;
+    --bs-table-color: var(--ink);
+    --bs-table-border-color: var(--border);
+}
+
+.table thead th {
+    font-family: var(--sign);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 2px solid var(--line);
+    white-space: nowrap;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    --bs-table-bg-type: #faf9f6;
+}
+
+.table td, .table th {
+    vertical-align: middle;
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+    border-radius: 4px;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--asphalt);
+    --bs-btn-border-color: var(--asphalt);
+    --bs-btn-hover-bg: #000;
+    --bs-btn-hover-border-color: #000;
+    --bs-btn-active-bg: #000;
+    --bs-btn-active-border-color: #000;
+}
+
+/* "+ New ..." buttons are yellow like the road line */
+.btn-success {
+    --bs-btn-bg: var(--line);
+    --bs-btn-border-color: var(--line);
+    --bs-btn-color: var(--ink);
+    --bs-btn-hover-bg: #d9a300;
+    --bs-btn-hover-border-color: #d9a300;
+    --bs-btn-hover-color: var(--ink);
+    --bs-btn-active-bg: #d9a300;
+    --bs-btn-active-color: var(--ink);
+    font-weight: 600;
+}
+
+.btn-danger {
+    --bs-btn-bg: #fff;
+    --bs-btn-color: var(--stop);
+    --bs-btn-border-color: #e3c2be;
+    --bs-btn-hover-bg: var(--stop);
+    --bs-btn-hover-border-color: var(--stop);
+    --bs-btn-hover-color: #fff;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--asphalt);
+    --bs-btn-border-color: var(--asphalt);
+    --bs-btn-hover-bg: var(--asphalt);
+    --bs-btn-hover-border-color: var(--asphalt);
+}
+
+/* ---------- cards, forms, alerts, badges ---------- */
+
+.card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.card-header {
+    background: #fff;
+    font-family: var(--sign);
+    font-weight: 600;
+    border-bottom: 2px solid var(--line);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--asphalt);
+    box-shadow: 0 0 0 0.2rem rgba(242, 183, 5, 0.35);
+}
+
+.form-label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.alert {
+    border-radius: 4px;
+    border-width: 0 0 0 4px;
+}
+.alert-success { border-left-color: var(--ok); }
+.alert-danger { border-left-color: var(--stop); }
+
+.badge {
+    font-weight: 600;
+    border-radius: 3px;
+    padding: 0.4em 0.6em;
+}
+.badge.bg-success { background: #e3f1e8 !important; color: var(--ok) !important; }
+.badge.bg-warning { background: #fdf1cf !important; color: #8a5d00 !important; }
+.badge.bg-secondary { background: #e7e7e7 !important; color: #555 !important; }
+
+.list-group-item-action:hover {
+    background: #fffbea;
+    border-left: 3px solid var(--line);
+}
+
+/* ---------- dashboard ---------- */
+
+.stat {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--asphalt);
+    border-radius: 6px;
+    padding: 14px 18px;
+    height: 100%;
+}
+
+.stat-label {
+    font-family: var(--sign);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+}
+
+.stat-number {
+    font-family: var(--sign);
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.stat-ok { border-left-color: var(--ok); }
+.stat-line { border-left-color: var(--line); }
+.stat-blue { border-left-color: var(--plate-blue); }
+
+.stat-dark {
+    background: var(--asphalt);
+    border-color: var(--asphalt);
+    color: #fff;
+}
+.stat-dark .stat-label { color: #a9adb3; }
+.stat-dark .stat-number { color: var(--line); }
+
+/* ---------- login page ---------- */
+
+.login-page {
+    display: flex;
+    min-height: 100vh;
+}
+
+.login-side {
+    flex: 1;
+    background: var(--asphalt);
+    color: #d7d9dc;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 40px;
+}
+
+/* road line at the bottom of the left panel */
+.login-side::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 60px;
+    height: 4px;
+    background-image: repeating-linear-gradient(to right, var(--line) 0 40px, transparent 40px 70px);
+}
+
+.login-form {
+    width: 420px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px 48px;
+    background: var(--paper);
+}
+
+@media (max-width: 800px) {
+    .login-page { flex-direction: column; }
+    .login-side { padding: 40px 16px 90px; }
+    .login-form { width: auto; padding: 30px 16px; }
+    .plate-lg .plate-text { font-size: 28px; }
+}

@@ -1,0 +1,44 @@
+@model List<Payment>
+@{
+    ViewData["Title"] = "Payments";
+}
+
+<div class="d-flex justify-content-between mb-3">
+    <h3>Payments</h3>
+    <a asp-action="Create" class="btn btn-success">+ New Payment</a>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Rental ID</th>
+            <th>Customer</th>
+            <th>Plate</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Type</th>
+            <th style="width: 160px"></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.PaymentID</td>
+                <td>@p.RentalID</td>
+                <td>@p.CustomerName</td>
+                <td>@p.PlateNo</td>
+                <td>@p.Amount.ToString("N2") TL</td>
+                <td>@p.PaymentDate.ToString("dd.MM.yyyy")</td>
+                <td>@p.PaymentType</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@p.PaymentID" class="btn btn-sm btn-primary">Edit</a>
+                    <form asp-action="Delete" asp-route-id="@p.PaymentID" method="post" class="d-inline" onsubmit="return confirm('Delete this payment?');">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

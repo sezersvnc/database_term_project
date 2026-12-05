@@ -1,0 +1,45 @@
+@using System.Data
+@{
+    ViewData["Title"] = "Deleted Records";
+    var tables = new List<(string Title, DataTable Table)>
+    {
+        ("Deleted Customer Records", (DataTable)ViewBag.Customers),
+        ("Deleted Vehicle Records", (DataTable)ViewBag.Vehicles),
+        ("Deleted Rental Records", (DataTable)ViewBag.Rentals)
+    };
+}
+
+<h3 class="mb-3">Deleted Records</h3>
+
+@foreach (var t in tables)
+{
+    <h5 class="mt-4">@t.Title (@t.Table.Rows.Count)</h5>
+    @if (t.Table.Rows.Count == 0)
+    {
+        <p class="text-muted">No deleted records.</p>
+    }
+    else
+    {
+        <table class="table table-bordered table-sm table-striped">
+            <thead class="table-secondary">
+                <tr>
+                    @foreach (DataColumn c in t.Table.Columns)
+                    {
+                        <th>@c.ColumnName</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (DataRow row in t.Table.Rows)
+                {
+                    <tr>
+                        @foreach (DataColumn c in t.Table.Columns)
+                        {
+                            <td>@(row[c] is DateTime d && c.ColumnName == "DeletedDate" ? d.ToString("dd.MM.yyyy HH:mm") : ExportHelper.FormatValue(row[c]))</td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}

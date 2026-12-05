@@ -1,0 +1,21 @@
+@using System.Data
+@model DataTable
+@{
+    ViewData["Title"] = "Customer Search";
+}
+
+<h3>1. Customer Search</h3>
+
+<form method="get" class="row g-2 mb-3" style="max-width: 700px">
+    <div class="col">
+        <input type="text" name="firstName" value="@ViewBag.FirstName" class="form-control" placeholder="First Name" />
+    </div>
+    <div class="col">
+        <input type="text" name="lastName" value="@ViewBag.LastName" class="form-control" placeholder="Last Name" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+</form>
+
+<partial name="_ReportTable" model="Model" />

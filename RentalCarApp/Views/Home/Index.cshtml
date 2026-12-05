@@ -1,0 +1,136 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    decimal[] months = ViewBag.Months;
+    var statusList = (List<dynamic>)ViewBag.StatusList;
+    var lastRentals = (List<Rental>)ViewBag.LastRentals;
+}
+
+<div class="d-flex justify-content-between align-items-end mb-3">
+    <h3 class="mb-0">Dashboard</h3>
+    <span class="text-muted">@DateTime.Today.ToString("dd MMMM yyyy, dddd")</span>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg">
+        <div class="stat">
+            <div class="stat-label">Vehicles</div>
+            <div class="stat-number">@ViewBag.VehicleCount</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg">
+        <div class="stat stat-ok">
+            <div class="stat-label">Available</div>
+            <div class="stat-number">@ViewBag.AvailableCount</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg">
+        <div class="stat stat-line">
+            <div class="stat-label">On the road</div>
+            <div class="stat-number">@ViewBag.ActiveRentals</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg">
+        <div class="stat stat-blue">
+            <div class="stat-label">Customers</div>
+            <div class="stat-number">@ViewBag.CustomerCount</div>
+        </div>
+    </div>
+    <div class="col-12 col-lg">
+        <div class="stat stat-dark">
+            <div class="stat-label">Income @DateTime.Today.Year</div>
+            <div class="stat-number">@(((decimal)ViewBag.YearIncome).ToString("N0")) <small style="font-size: 18px">TL</small></div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-lg-8">
+        <div class="card h-100">
+            <div class="card-header">Monthly Income (@DateTime.Today.Year)</div>
+            <div class="card-body"><canvas id="incomeChart" height="120"></canvas></div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card h-100">
+            <div class="card-header">Fleet Status</div>
+            <div class="card-body"><canvas id="statusChart"></canvas></div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header d-flex justify-content-between">
+        <span>Last Rentals</span>
+        <a asp-controller="Rentals" asp-action="Index" class="small text-decoration-none" style="color: var(--ink)">All rentals &rarr;</a>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-sm mb-0">
+            <thead class="table-dark">
+                <tr><th>ID</th><th>Customer</th><th>Vehicle</th><th>Start</th><th>End</th><th>Price</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var r in lastRentals)
+                {
+                    <tr>
+                        <td>@r.RentalID</td>
+                        <td>@r.CustomerName</td>
+                        <td><span class="plate plate-sm"><span class="plate-tr">TR</span><span class="plate-text">@r.PlateNo</span></span> @r.Vehicle</td>
+                        <td>@r.StartDate.ToString("dd.MM.yyyy")</td>
+                        <td>@r.EndDate.ToString("dd.MM.yyyy")</td>
+                        <td>@r.TotalPrice?.ToString("N2") TL</td>
+                        <td>
+                            <span class="badge @(r.RentalStatus == "Active" ? "bg-warning" : "bg-success")">@r.RentalStatus</span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        Chart.defaults.font.family = 'Bahnschrift, "Segoe UI", sans-serif';
+        Chart.defaults.color = '#6b6f76';
+
+        // this month is yellow, the other months are asphalt grey
+        var thisMonth = @(DateTime.Today.Month - 1);
+        var barColors = [];
+        for (var i = 0; i < 12; i++) barColors.push(i == thisMonth ? '#f2b705' : '#1f2328');
+
+        new Chart(document.getElementById('incomeChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [{
+                    label: 'Income (TL)',
+                    data: [@string.Join(",", months.Select(m => m.ToString(System.Globalization.CultureInfo.InvariantCulture)))],
+                    backgroundColor: barColors,
+                    borderRadius: 3
+                }]
+            },
+            options: {
+                plugins: { legend: { display: false } },
+                scales: { x: { grid: { display: false } }, y: { grid: { color: '#ebe8df' } } }
+            }
+        });
+
+        // colors by status name
+        var statusColors = { 'Available': '#2f7d4f', 'Rented': '#f2b705', 'Maintenance': '#9aa0a6' };
+        var labels = [@Html.Raw(string.Join(",", statusList.Select(s => "'" + s.Status + "'")))];
+
+        new Chart(document.getElementById('statusChart'), {
+            type: 'doughnut',
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: [@string.Join(",", statusList.Select(s => s.Total))],
+                    backgroundColor: labels.map(function (l) { return statusColors[l]; }),
+                    borderWidth: 2
+                }]
+            },
+            options: { cutout: '62%', plugins: { legend: { position: 'bottom' } } }
+        });
+    </script>
+}

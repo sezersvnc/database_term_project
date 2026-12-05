@@ -1,0 +1,25 @@
+@model Rental
+@{
+    ViewData["Title"] = "Return Vehicle";
+}
+
+<h3>Return Vehicle</h3>
+
+<table class="table table-bordered" style="max-width: 600px">
+    <tr><th>Customer</th><td>@Model.CustomerName</td></tr>
+    <tr><th>Vehicle</th><td>@Model.PlateNo - @Model.Vehicle</td></tr>
+    <tr><th>Start Date</th><td>@Model.StartDate.ToString("dd.MM.yyyy")</td></tr>
+    <tr><th>End Date</th><td>@Model.EndDate.ToString("dd.MM.yyyy")</td></tr>
+    <tr><th>Price</th><td>@Model.TotalPrice?.ToString("N2") TL</td></tr>
+</table>
+
+<form method="post" style="max-width: 600px">
+    <input type="hidden" name="rentalID" value="@Model.RentalID" />
+    <div class="mb-3">
+        <label class="form-label">Return Date</label>
+        <input type="date" name="returnDate" value="@Model.ReturnDate?.ToString("yyyy-MM-dd")" class="form-control" required />
+    </div>
+    <p class="text-muted">If the vehicle is returned after the end date, the price is calculated again with the extra days.</p>
+    <button type="submit" class="btn btn-primary">Return Vehicle</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

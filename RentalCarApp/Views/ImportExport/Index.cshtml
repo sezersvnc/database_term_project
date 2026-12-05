@@ -1,0 +1,61 @@
+@{
+    ViewData["Title"] = "Import / Export";
+}
+
+<h3 class="mb-3">Data Import / Export</h3>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header"><b>Import from file</b></div>
+            <div class="card-body">
+                <form method="post" asp-action="Import" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label">Table</label>
+                        <select name="target" class="form-select">
+                            <option>Customers</option>
+                            <option>Vehicles</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">File (.csv, .txt or .xlsx)</label>
+                        <input type="file" name="file" class="form-control" accept=".csv,.txt,.xlsx" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary">Import</button>
+                </form>
+
+                <hr />
+                <p class="mb-1"><b>File format</b> (first row is the header, separator <code>;</code> or <code>,</code>):</p>
+                <p class="mb-1">Customers: <code>FirstName;LastName;TCNo;Phone;Email;LicenseNo</code></p>
+                <p class="mb-0">Vehicles: <code>PlateNo;Brand;Model;ModelYear;Color;Km;CategoryName</code></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header"><b>Export to file</b></div>
+            <div class="card-body">
+                <form method="get" asp-action="Export">
+                    <div class="mb-3">
+                        <label class="form-label">Table</label>
+                        <select name="table" class="form-select">
+                            <option>Customers</option>
+                            <option>Vehicles</option>
+                            <option>Rentals</option>
+                            <option>Payments</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Format</label>
+                        <select name="format" class="form-select">
+                            <option value="csv">CSV (.csv)</option>
+                            <option value="xlsx">Excel (.xlsx)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-success">Export</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,69 @@
+@model List<Rental>
+@{
+    ViewData["Title"] = "Rentals";
+    string status = ViewBag.Status;
+}
+
+<div class="d-flex justify-content-between mb-3">
+    <h3>Rentals</h3>
+    <a asp-action="Create" class="btn btn-success">+ New Rental</a>
+</div>
+
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-sm @(string.IsNullOrEmpty(status) ? "btn-dark" : "btn-outline-dark")">All</a>
+    <a asp-action="Index" asp-route-status="Active" class="btn btn-sm @(status == "Active" ? "btn-dark" : "btn-outline-dark")">Active</a>
+    <a asp-action="Index" asp-route-status="Completed" class="btn btn-sm @(status == "Completed" ? "btn-dark" : "btn-outline-dark")">Completed</a>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Plate</th>
+            <th>Vehicle</th>
+            <th>Employee</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Returned</th>
+            <th>Total Price</th>
+            <th>Status</th>
+            <th style="width: 170px"></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.RentalID</td>
+                <td>@r.CustomerName</td>
+                <td><span class="plate plate-sm"><span class="plate-tr">TR</span><span class="plate-text">@r.PlateNo</span></span></td>
+                <td>@r.Vehicle</td>
+                <td>@r.EmployeeName</td>
+                <td>@r.StartDate.ToString("dd.MM.yyyy")</td>
+                <td>@r.EndDate.ToString("dd.MM.yyyy")</td>
+                <td>@(r.ReturnDate == null ? "-" : r.ReturnDate.Value.ToString("dd.MM.yyyy"))</td>
+                <td>@r.TotalPrice?.ToString("N2") TL</td>
+                <td>
+                    @if (r.RentalStatus == "Active")
+                    {
+                        <span class="badge bg-warning text-dark">Active</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">Completed</span>
+                    }
+                </td>
+                <td>
+                    @if (r.RentalStatus == "Active")
+                    {
+                        <a asp-action="Return" asp-route-id="@r.RentalID" class="btn btn-sm btn-primary">Return</a>
+                    }
+                    <form asp-action="Delete" asp-route-id="@r.RentalID" method="post" class="d-inline" onsubmit="return confirm('Delete this rental and its payments?');">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

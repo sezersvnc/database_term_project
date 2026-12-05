@@ -1,0 +1,17 @@
+# build output
+bin/
+obj/
+**/bin/
+**/obj/
+
+# visual studio / rider user files
+.vs/
+.idea/
+*.user
+*.suo
+
+# local settings
+.claude/settings.local.json
+
+# word lock files
+~$*.docx

@@ -1,0 +1,44 @@
+@model Customer
+@{
+    bool isNew = Model.CustomerID == 0;
+    ViewData["Title"] = isNew ? "New Customer" : "Edit Customer";
+}
+
+<h3>@ViewData["Title"]</h3>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+<form method="post" asp-action="@(isNew ? "Create" : "Edit")" style="max-width: 600px">
+    <input type="hidden" asp-for="CustomerID" />
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">First Name</label>
+            <input asp-for="FirstName" class="form-control" required />
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Last Name</label>
+            <input asp-for="LastName" class="form-control" required />
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">TC No</label>
+            <input asp-for="TCNo" class="form-control" required minlength="11" maxlength="11" />
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Phone</label>
+            <input asp-for="Phone" class="form-control" required />
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Email</label>
+            <input asp-for="Email" class="form-control" type="email" />
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Driving License No</label>
+            <input asp-for="LicenseNo" class="form-control" required />
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

@@ -1,0 +1,45 @@
+@model List<User>
+@{
+    ViewData["Title"] = "Users";
+}
+
+<div class="d-flex justify-content-between mb-3">
+    <h3>Users and Permissions</h3>
+    <a asp-action="Create" class="btn btn-success">+ New User</a>
+</div>
+
+<table class="table table-bordered table-striped" style="max-width: 900px">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>User Name</th>
+            <th class="text-center">Read</th>
+            <th class="text-center">Insert</th>
+            <th class="text-center">Update</th>
+            <th class="text-center">Delete</th>
+            <th style="width: 160px"></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var u in Model)
+        {
+            <tr>
+                <td>@u.UserID</td>
+                <td>@u.UserName</td>
+                <td class="text-center">@(u.CanRead ? "✔" : "-")</td>
+                <td class="text-center">@(u.CanInsert ? "✔" : "-")</td>
+                <td class="text-center">@(u.CanUpdate ? "✔" : "-")</td>
+                <td class="text-center">@(u.CanDelete ? "✔" : "-")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@u.UserID" class="btn btn-sm btn-primary">Edit</a>
+                    @if (u.UserName != "Admin")
+                    {
+                        <form asp-action="Delete" asp-route-id="@u.UserID" method="post" class="d-inline" onsubmit="return confirm('Delete this user?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,28 @@
+@{
+    ViewData["Title"] = "Reports";
+}
+
+<h3 class="mb-3">Reports</h3>
+
+<div class="list-group" style="max-width: 700px">
+    <a asp-action="CustomerSearch" class="list-group-item list-group-item-action">
+        <b>1. Customer Search</b><br />
+        <small class="text-muted">Search by first name, last name or both (stored procedure sp_SearchCustomer)</small>
+    </a>
+    <a asp-action="RentalsByPlate" class="list-group-item list-group-item-action">
+        <b>2. Rental History by Plate</b><br />
+        <small class="text-muted">All rentals of a vehicle (stored procedure sp_RentalsByPlate)</small>
+    </a>
+    <a asp-action="AvailableVehicles" class="list-group-item list-group-item-action">
+        <b>3. Available Vehicles</b><br />
+        <small class="text-muted">Vehicles that can be rented now (view vw_AvailableVehicles)</small>
+    </a>
+    <a asp-action="MonthlyIncome" class="list-group-item list-group-item-action">
+        <b>4. Monthly Income</b><br />
+        <small class="text-muted">Total payments of each month (stored procedure sp_MonthlyIncome)</small>
+    </a>
+    <a asp-action="MostRented" class="list-group-item list-group-item-action">
+        <b>5. Most Rented Vehicles</b><br />
+        <small class="text-muted">Number of rentals and income of each vehicle (view vw_MostRentedVehicles)</small>
+    </a>
+</div>

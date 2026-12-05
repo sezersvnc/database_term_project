@@ -1,0 +1,23 @@
+@{
+    ViewData["Title"] = "Backup / Restore";
+    DateTime? last = ViewBag.LastBackup;
+}
+
+<h3 class="mb-3">Database Backup / Restore</h3>
+
+<div class="card" style="max-width: 700px">
+    <div class="card-body">
+        <p><b>Database:</b> RentalCarDB</p>
+        <p><b>Backup file:</b> <code>@ViewBag.Path</code></p>
+        <p><b>Last backup:</b> @(last == null ? "No backup yet" : last.Value.ToString("dd.MM.yyyy HH:mm:ss"))</p>
+
+        <div class="d-flex gap-2">
+            <form method="post" asp-action="Backup">
+                <button type="submit" class="btn btn-primary btn-lg">Backup</button>
+            </form>
+            <form method="post" asp-action="Restore" onsubmit="return confirm('All changes after the last backup will be lost. Continue?');">
+                <button type="submit" class="btn btn-warning btn-lg" @(last == null ? "disabled" : "")>Restore</button>
+            </form>
+        </div>
+    </div>
+</div>

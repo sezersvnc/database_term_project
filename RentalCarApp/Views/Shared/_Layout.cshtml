@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Car Rental</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    @{
+        var userName = Context.Session.GetString("UserName");
+        string current = ViewContext.RouteData.Values["controller"]?.ToString();
+
+        // returns "active" for the menu item of the current page
+        string Active(string controller) => current == controller ? "active" : "";
+    }
+
+    <div class="app">
+        <aside class="sidebar">
+            <a class="sidebar-brand" asp-controller="Home" asp-action="Index">
+                <span class="plate"><span class="plate-tr">TR</span><span class="plate-text">34 RENT 26</span></span>
+            </a>
+
+            <nav class="side-nav">
+                <div class="side-group">Desk</div>
+                <a class="side-link @Active("Home")" asp-controller="Home" asp-action="Index">Dashboard</a>
+                <a class="side-link @Active("Rentals")" asp-controller="Rentals" asp-action="Index">Rentals</a>
+                <a class="side-link @Active("Payments")" asp-controller="Payments" asp-action="Index">Payments</a>
+
+                <div class="side-group">Fleet &amp; People</div>
+                <a class="side-link @Active("Vehicles")" asp-controller="Vehicles" asp-action="Index">Vehicles</a>
+                <a class="side-link @Active("Categories")" asp-controller="Categories" asp-action="Index">Categories</a>
+                <a class="side-link @Active("Customers")" asp-controller="Customers" asp-action="Index">Customers</a>
+                <a class="side-link @Active("Employees")" asp-controller="Employees" asp-action="Index">Employees</a>
+
+                <div class="side-group">Data</div>
+                <a class="side-link @Active("Reports")" asp-controller="Reports" asp-action="Index">Reports</a>
+                <a class="side-link @Active("ImportExport")" asp-controller="ImportExport" asp-action="Index">Import / Export</a>
+                <a class="side-link @Active("DeletedRecords")" asp-controller="DeletedRecords" asp-action="Index">Deleted Records</a>
+
+                @if (userName == "Admin")
+                {
+                    <div class="side-group">Admin</div>
+                    <a class="side-link admin @Active("Users")" asp-controller="Users" asp-action="Index">Users</a>
+                    <a class="side-link admin @Active("Backup")" asp-controller="Backup" asp-action="Index">Backup / Restore</a>
+                }
+            </nav>
+
+            @if (userName != null)
+            {
+                <div class="side-user">
+                    Signed in as <b>@userName</b><br />
+                    <a asp-controller="Account" asp-action="Logout">Log out &rarr;</a>
+                </div>
+            }
+        </aside>
+
+        <main class="main">
+            @if (TempData["Message"] != null)
+            {
+                <div class="alert alert-success">@TempData["Message"]</div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger">@TempData["Error"]</div>
+            }
+
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

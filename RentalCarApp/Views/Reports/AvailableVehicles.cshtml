@@ -1,0 +1,26 @@
+@using System.Data
+@model DataTable
+@{
+    ViewData["Title"] = "Available Vehicles";
+    var categories = (List<Category>)ViewBag.Categories;
+    int? selected = ViewBag.CategoryId;
+}
+
+<h3>3. Available Vehicles</h3>
+
+<form method="get" class="row g-2 mb-3" style="max-width: 500px">
+    <div class="col">
+        <select name="categoryId" class="form-select">
+            <option value="">All categories</option>
+            @foreach (var c in categories)
+            {
+                <option value="@c.CategoryID" selected="@(selected == c.CategoryID)">@c.CategoryName</option>
+            }
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Show</button>
+    </div>
+</form>
+
+<partial name="_ReportTable" model="Model" />

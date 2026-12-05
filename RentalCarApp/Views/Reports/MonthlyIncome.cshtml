@@ -1,0 +1,25 @@
+@using System.Data
+@model DataTable
+@{
+    ViewData["Title"] = "Monthly Income";
+    decimal total = 0;
+    foreach (DataRow r in Model.Rows)
+    {
+        total += (decimal)r["TotalIncome"];
+    }
+}
+
+<h3>4. Monthly Income</h3>
+
+<form method="get" class="row g-2 mb-3" style="max-width: 300px">
+    <div class="col">
+        <input type="number" name="year" value="@ViewBag.Year" class="form-control" min="2000" max="2100" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Show</button>
+    </div>
+</form>
+
+<partial name="_ReportTable" model="Model" />
+
+<h5>Total income of the year: @total.ToString("N2") TL</h5>

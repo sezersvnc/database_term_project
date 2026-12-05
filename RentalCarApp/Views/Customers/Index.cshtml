@@ -1,0 +1,55 @@
+@model List<Customer>
+@{
+    ViewData["Title"] = "Customers";
+}
+
+<div class="d-flex justify-content-between mb-3">
+    <h3>Customers</h3>
+    <a asp-action="Create" class="btn btn-success">+ New Customer</a>
+</div>
+
+<form method="get" class="row g-2 mb-3" style="max-width: 500px">
+    <div class="col">
+        <input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="Search by name or TC No" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary">Search</button>
+    </div>
+</form>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>TC No</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>License No</th>
+            <th>Created</th>
+            <th style="width: 160px"></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.CustomerID</td>
+                <td>@c.FirstName</td>
+                <td>@c.LastName</td>
+                <td>@c.TCNo</td>
+                <td>@c.Phone</td>
+                <td>@c.Email</td>
+                <td>@c.LicenseNo</td>
+                <td>@c.CreatedDate.ToString("dd.MM.yyyy")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@c.CustomerID" class="btn btn-sm btn-primary">Edit</a>
+                    <form asp-action="Delete" asp-route-id="@c.CustomerID" method="post" class="d-inline" onsubmit="return confirm('Delete this customer?');">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
