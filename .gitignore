@@ -15,3 +15,6 @@ obj/
 
 # word lock files
 ~$*.docx
+
+# Claude Code files
+.claude/
