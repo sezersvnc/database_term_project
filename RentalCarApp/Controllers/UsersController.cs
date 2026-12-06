@@ -38,7 +38,7 @@ namespace RentalCarApp.Controllers
                 using (var con = Db.GetConnection())
                 {
                     con.Execute(@"INSERT INTO Users (UserName, Password, CanRead, CanInsert, CanUpdate, CanDelete)
-                                  VALUES (@UserName, @Password, @CanRead, @CanInsert, @CanUpdate, @CanDelete)", u);
+                                  VALUES (@UserName, CONVERT(NVARCHAR(100), HASHBYTES('SHA2_256', @Password), 2), @CanRead, @CanInsert, @CanUpdate, @CanDelete)", u);
                 }
                 TempData["Message"] = "User " + u.UserName + " created.";
                 return RedirectToAction("Index");
@@ -74,7 +74,7 @@ namespace RentalCarApp.Controllers
 
                     // change the password only if a new one is written
                     if (!string.IsNullOrEmpty(u.Password))
-                        con.Execute("UPDATE Users SET Password = @Password WHERE UserID = @UserID", u);
+                        con.Execute("UPDATE Users SET Password = CONVERT(NVARCHAR(100), HASHBYTES('SHA2_256', @Password), 2) WHERE UserID = @UserID", u);
                 }
                 TempData["Message"] = "User " + u.UserName + " updated.";
                 return RedirectToAction("Index");
