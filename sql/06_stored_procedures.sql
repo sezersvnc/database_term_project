@@ -138,15 +138,17 @@ END
 GO
 
 -- returns the user if user name and password are correct (used by the login page)
+-- passwords are stored as SHA-256 hashes, so the typed password is hashed before comparing
 CREATE PROCEDURE sp_Login
     @UserName NVARCHAR(50),
-    @Password NVARCHAR(50)
+    @Password NVARCHAR(100)
 AS
 BEGIN
     SET NOCOUNT ON;
 
     SELECT UserID, UserName, CanRead, CanInsert, CanUpdate, CanDelete
     FROM Users
-    WHERE UserName = @UserName AND Password = @Password;
+    WHERE UserName = @UserName
+      AND Password = CONVERT(NVARCHAR(100), HASHBYTES('SHA2_256', @Password), 2);
 END
 GO
