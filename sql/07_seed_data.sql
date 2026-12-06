@@ -107,9 +107,9 @@ GO
 UPDATE Vehicles SET Status = 'Maintenance' WHERE PlateNo = '35 GHI 303';
 GO
 
--- application users
+-- application users (passwords are stored as SHA-256 hashes: admin123 / staff123 / viewer123)
 INSERT INTO Users (UserName, Password, CanRead, CanInsert, CanUpdate, CanDelete) VALUES
-('Admin', 'admin123', 1, 1, 1, 1),
-('staff', 'staff123', 1, 1, 1, 0),
-('viewer', 'viewer123', 1, 0, 0, 0);
+('Admin',  CONVERT(NVARCHAR(100), HASHBYTES('SHA2_256', N'admin123'), 2),  1, 1, 1, 1),
+('staff',  CONVERT(NVARCHAR(100), HASHBYTES('SHA2_256', N'staff123'), 2),  1, 1, 1, 0),
+('viewer', CONVERT(NVARCHAR(100), HASHBYTES('SHA2_256', N'viewer123'), 2), 1, 0, 0, 0);
 GO
