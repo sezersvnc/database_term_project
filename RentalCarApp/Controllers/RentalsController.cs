@@ -8,7 +8,7 @@ namespace RentalCarApp.Controllers
     public class RentalsController : BaseController
     {
         // status = "Active", "Completed" or empty for all
-        public IActionResult Index(string status)
+        public IActionResult Index(string status) // lists the rentals from vw_RentalDetails
         {
             if (!HasPermission("CanRead")) return NoPermission();
 
@@ -34,7 +34,7 @@ namespace RentalCarApp.Controllers
             }
         }
 
-        public IActionResult Create()
+        public IActionResult Create() // opens the new rental form
         {
             if (!HasPermission("CanInsert")) return NoPermission();
             LoadLists();
@@ -42,7 +42,7 @@ namespace RentalCarApp.Controllers
         }
 
         [HttpPost]
-        public IActionResult Create(Rental r)
+        public IActionResult Create(Rental r) // adds the rental (INSERT), the trigger sets price and status
         {
             if (!HasPermission("CanInsert")) return NoPermission();
             try
@@ -64,7 +64,7 @@ namespace RentalCarApp.Controllers
             }
         }
 
-        public IActionResult Return(int id)
+        public IActionResult Return(int id) // opens the return form
         {
             if (!HasPermission("CanUpdate")) return NoPermission();
             using (var con = Db.GetConnection())
@@ -76,7 +76,7 @@ namespace RentalCarApp.Controllers
         }
 
         [HttpPost]
-        public IActionResult Return(int rentalID, DateTime returnDate)
+        public IActionResult Return(int rentalID, DateTime returnDate) // saves the return date (UPDATE)
         {
             if (!HasPermission("CanUpdate")) return NoPermission();
             try
@@ -96,7 +96,7 @@ namespace RentalCarApp.Controllers
         }
 
         [HttpPost]
-        public IActionResult Delete(int id)
+        public IActionResult Delete(int id) // deletes the rental with sp_DeleteRental
         {
             if (!HasPermission("CanDelete")) return NoPermission();
             try

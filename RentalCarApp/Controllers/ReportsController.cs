@@ -8,7 +8,7 @@ namespace RentalCarApp.Controllers
     // 5 reports, every report can be saved as PDF or Excel (export = "pdf" or "xlsx")
     public class ReportsController : BaseController
     {
-        public IActionResult Index()
+        public IActionResult Index() // shows the list of reports
         {
             if (!HasPermission("CanRead")) return NoPermission();
             return View();

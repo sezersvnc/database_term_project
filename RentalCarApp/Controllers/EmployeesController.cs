@@ -7,7 +7,7 @@ namespace RentalCarApp.Controllers
 {
     public class EmployeesController : BaseController
     {
-        public IActionResult Index()
+        public IActionResult Index() // lists the employees
         {
             if (!HasPermission("CanRead")) return NoPermission();
             using (var con = Db.GetConnection())
@@ -17,14 +17,14 @@ namespace RentalCarApp.Controllers
             }
         }
 
-        public IActionResult Create()
+        public IActionResult Create() // opens the empty form
         {
             if (!HasPermission("CanInsert")) return NoPermission();
             return View("Form", new Employee());
         }
 
         [HttpPost]
-        public IActionResult Create(Employee e)
+        public IActionResult Create(Employee e) // adds the new employee (INSERT)
         {
             if (!HasPermission("CanInsert")) return NoPermission();
             try
@@ -43,7 +43,7 @@ namespace RentalCarApp.Controllers
             }
         }
 
-        public IActionResult Edit(int id)
+        public IActionResult Edit(int id) // opens the form with the employee info
         {
             if (!HasPermission("CanUpdate")) return NoPermission();
             using (var con = Db.GetConnection())
@@ -54,7 +54,7 @@ namespace RentalCarApp.Controllers
         }
 
         [HttpPost]
-        public IActionResult Edit(Employee e)
+        public IActionResult Edit(Employee e) // saves the changes (UPDATE)
         {
             if (!HasPermission("CanUpdate")) return NoPermission();
             try
@@ -74,7 +74,7 @@ namespace RentalCarApp.Controllers
         }
 
         [HttpPost]
-        public IActionResult Delete(int id)
+        public IActionResult Delete(int id) // deletes the employee if there are no rentals
         {
             if (!HasPermission("CanDelete")) return NoPermission();
             try

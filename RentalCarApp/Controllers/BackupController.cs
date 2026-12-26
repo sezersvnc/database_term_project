@@ -17,7 +17,7 @@ namespace RentalCarApp.Controllers
             }
         }
 
-        public IActionResult Index()
+        public IActionResult Index() // shows the backup page and the last backup date
         {
             if (!IsAdmin()) return NoPermission();
 
@@ -33,7 +33,7 @@ namespace RentalCarApp.Controllers
         }
 
         [HttpPost]
-        public IActionResult Backup()
+        public IActionResult Backup() // saves the database to a .bak file
         {
             if (!IsAdmin()) return NoPermission();
             try
@@ -54,7 +54,7 @@ namespace RentalCarApp.Controllers
         }
 
         [HttpPost]
-        public IActionResult Restore()
+        public IActionResult Restore() // loads the database back from the .bak file
         {
             if (!IsAdmin()) return NoPermission();
             try

@@ -7,7 +7,7 @@ namespace RentalCarApp.Controllers
 {
     public class PaymentsController : BaseController
     {
-        public IActionResult Index()
+        public IActionResult Index() // lists the payments
         {
             if (!HasPermission("CanRead")) return NoPermission();
 
@@ -22,7 +22,7 @@ namespace RentalCarApp.Controllers
             }
         }
 
-        private void LoadRentals()
+        private void LoadRentals() // fills the rental dropdown
         {
             using (var con = Db.GetConnection())
             {
@@ -30,7 +30,7 @@ namespace RentalCarApp.Controllers
             }
         }
 
-        public IActionResult Create(int? rentalId)
+        public IActionResult Create(int? rentalId) // opens the empty form
         {
             if (!HasPermission("CanInsert")) return NoPermission();
             LoadRentals();
@@ -40,7 +40,7 @@ namespace RentalCarApp.Controllers
         }
 
         [HttpPost]
-        public IActionResult Create(Payment p)
+        public IActionResult Create(Payment p) // adds the new payment (INSERT)
         {
             if (!HasPermission("CanInsert")) return NoPermission();
             try
@@ -61,7 +61,7 @@ namespace RentalCarApp.Controllers
             }
         }
 
-        public IActionResult Edit(int id)
+        public IActionResult Edit(int id) // opens the form with the payment info
         {
             if (!HasPermission("CanUpdate")) return NoPermission();
             LoadRentals();
@@ -73,7 +73,7 @@ namespace RentalCarApp.Controllers
         }
 
         [HttpPost]
-        public IActionResult Edit(Payment p)
+        public IActionResult Edit(Payment p) // saves the changes (UPDATE)
         {
             if (!HasPermission("CanUpdate")) return NoPermission();
             try
@@ -95,7 +95,7 @@ namespace RentalCarApp.Controllers
         }
 
         [HttpPost]
-        public IActionResult Delete(int id)
+        public IActionResult Delete(int id) // deletes the payment
         {
             if (!HasPermission("CanDelete")) return NoPermission();
             using (var con = Db.GetConnection())

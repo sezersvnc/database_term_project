@@ -7,7 +7,7 @@ namespace RentalCarApp.Controllers
     // it checks if the user is logged in and has the permissions
     public class BaseController : Controller
     {
-        public override void OnActionExecuting(ActionExecutingContext context)
+        public override void OnActionExecuting(ActionExecutingContext context) // runs before every page, checks the login
         {
             if (HttpContext.Session.GetString("UserName") == null)
             {
@@ -17,18 +17,18 @@ namespace RentalCarApp.Controllers
             base.OnActionExecuting(context);
         }
 
-        protected string CurrentUser()
+        protected string CurrentUser() // returns the name of the logged in user
         {
             return HttpContext.Session.GetString("UserName");
         }
 
-        protected bool IsAdmin()
+        protected bool IsAdmin() // true if the user is Admin
         {
             return CurrentUser() == "Admin";
         }
 
         // permission = "CanRead", "CanInsert", "CanUpdate" or "CanDelete"
-        protected bool HasPermission(string permission)
+        protected bool HasPermission(string permission) // checks one permission, Admin always has all of them
         {
             if (IsAdmin())
                 return true;
@@ -42,7 +42,7 @@ namespace RentalCarApp.Controllers
             return ex.Errors[0].Message;
         }
 
-        protected IActionResult NoPermission()
+        protected IActionResult NoPermission() // shows a warning and goes to the main page
         {
             TempData["Error"] = "You do not have permission for this operation.";
             return RedirectToAction("Index", "Home");

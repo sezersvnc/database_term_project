@@ -6,13 +6,13 @@ namespace RentalCarApp.Controllers
 {
     public class AccountController : Controller
     {
-        public IActionResult Login()
+        public IActionResult Login() // shows the login page
         {
             return View();
         }
 
         [HttpPost]
-        public IActionResult Login(string userName, string password)
+        public IActionResult Login(string userName, string password) // checks the user with sp_Login and saves the permissions in the session
         {
             User user;
             using (var con = Db.GetConnection())
@@ -38,7 +38,7 @@ namespace RentalCarApp.Controllers
             return RedirectToAction("Index", "Home");
         }
 
-        public IActionResult Logout()
+        public IActionResult Logout() // clears the session and goes back to login
         {
             HttpContext.Session.Clear();
             return RedirectToAction("Login");

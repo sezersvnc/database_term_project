@@ -7,7 +7,7 @@ namespace RentalCarApp.Controllers
 {
     public class CategoriesController : BaseController
     {
-        public IActionResult Index()
+        public IActionResult Index() // lists the categories
         {
             if (!HasPermission("CanRead")) return NoPermission();
 
@@ -18,14 +18,14 @@ namespace RentalCarApp.Controllers
             }
         }
 
-        public IActionResult Create()
+        public IActionResult Create() // opens the empty form
         {
             if (!HasPermission("CanInsert")) return NoPermission();
             return View("Form", new Category());
         }
 
         [HttpPost]
-        public IActionResult Create(Category c)
+        public IActionResult Create(Category c) // adds the new category (INSERT)
         {
             if (!HasPermission("CanInsert")) return NoPermission();
             try
@@ -44,7 +44,7 @@ namespace RentalCarApp.Controllers
             }
         }
 
-        public IActionResult Edit(int id)
+        public IActionResult Edit(int id) // opens the form with the category info
         {
             if (!HasPermission("CanUpdate")) return NoPermission();
             using (var con = Db.GetConnection())
@@ -55,7 +55,7 @@ namespace RentalCarApp.Controllers
         }
 
         [HttpPost]
-        public IActionResult Edit(Category c)
+        public IActionResult Edit(Category c) // saves the changes (UPDATE)
         {
             if (!HasPermission("CanUpdate")) return NoPermission();
             try
@@ -75,7 +75,7 @@ namespace RentalCarApp.Controllers
         }
 
         [HttpPost]
-        public IActionResult Delete(int id)
+        public IActionResult Delete(int id) // deletes the category if it has no vehicles
         {
             if (!HasPermission("CanDelete")) return NoPermission();
             try

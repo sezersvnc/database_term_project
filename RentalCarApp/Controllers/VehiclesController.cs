@@ -7,7 +7,7 @@ namespace RentalCarApp.Controllers
 {
     public class VehiclesController : BaseController
     {
-        public IActionResult Index(string search)
+        public IActionResult Index(string search) // lists the vehicles, can search by plate or brand
         {
             if (!HasPermission("CanRead")) return NoPermission();
 
@@ -33,7 +33,7 @@ namespace RentalCarApp.Controllers
             }
         }
 
-        public IActionResult Create()
+        public IActionResult Create() // opens the empty form
         {
             if (!HasPermission("CanInsert")) return NoPermission();
             LoadCategories();
@@ -41,7 +41,7 @@ namespace RentalCarApp.Controllers
         }
 
         [HttpPost]
-        public IActionResult Create(Vehicle v)
+        public IActionResult Create(Vehicle v) // adds the new vehicle (INSERT)
         {
             if (!HasPermission("CanInsert")) return NoPermission();
             try
@@ -62,7 +62,7 @@ namespace RentalCarApp.Controllers
             }
         }
 
-        public IActionResult Edit(int id)
+        public IActionResult Edit(int id) // opens the form with the vehicle info
         {
             if (!HasPermission("CanUpdate")) return NoPermission();
             LoadCategories();
@@ -74,7 +74,7 @@ namespace RentalCarApp.Controllers
         }
 
         [HttpPost]
-        public IActionResult Edit(Vehicle v)
+        public IActionResult Edit(Vehicle v) // saves the changes (UPDATE)
         {
             if (!HasPermission("CanUpdate")) return NoPermission();
             try
@@ -97,7 +97,7 @@ namespace RentalCarApp.Controllers
         }
 
         [HttpPost]
-        public IActionResult Delete(int id)
+        public IActionResult Delete(int id) // deletes the vehicle with sp_DeleteVehicle
         {
             if (!HasPermission("CanDelete")) return NoPermission();
             try

@@ -8,7 +8,7 @@ namespace RentalCarApp.Controllers
     // user definition and authorization, only the user "Admin" can open this page
     public class UsersController : BaseController
     {
-        public IActionResult Index()
+        public IActionResult Index() // lists the users
         {
             if (!IsAdmin()) return NoPermission();
             using (var con = Db.GetConnection())
@@ -18,14 +18,14 @@ namespace RentalCarApp.Controllers
             }
         }
 
-        public IActionResult Create()
+        public IActionResult Create() // opens the empty form
         {
             if (!IsAdmin()) return NoPermission();
             return View("Form", new User());
         }
 
         [HttpPost]
-        public IActionResult Create(User u)
+        public IActionResult Create(User u) // adds the new user, the password is hashed
         {
             if (!IsAdmin()) return NoPermission();
             if (string.IsNullOrEmpty(u.Password))
@@ -50,7 +50,7 @@ namespace RentalCarApp.Controllers
             }
         }
 
-        public IActionResult Edit(int id)
+        public IActionResult Edit(int id) // opens the form with the user info
         {
             if (!IsAdmin()) return NoPermission();
             using (var con = Db.GetConnection())
@@ -62,7 +62,7 @@ namespace RentalCarApp.Controllers
         }
 
         [HttpPost]
-        public IActionResult Edit(User u)
+        public IActionResult Edit(User u) // saves the changes and the new password if written
         {
             if (!IsAdmin()) return NoPermission();
             try
@@ -87,7 +87,7 @@ namespace RentalCarApp.Controllers
         }
 
         [HttpPost]
-        public IActionResult Delete(int id)
+        public IActionResult Delete(int id) // deletes the user, Admin can not be deleted
         {
             if (!IsAdmin()) return NoPermission();
             using (var con = Db.GetConnection())

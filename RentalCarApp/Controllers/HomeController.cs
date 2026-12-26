@@ -8,7 +8,7 @@ namespace RentalCarApp.Controllers
     // dashboard (main page)
     public class HomeController : BaseController
     {
-        public IActionResult Index()
+        public IActionResult Index() // gets the numbers, charts and last rentals of the main page
         {
             using (var con = Db.GetConnection())
             {
@@ -35,7 +35,7 @@ namespace RentalCarApp.Controllers
             return View();
         }
 
-        public IActionResult Error()
+        public IActionResult Error() // shows the error page
         {
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }

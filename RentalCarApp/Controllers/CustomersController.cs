@@ -7,7 +7,7 @@ namespace RentalCarApp.Controllers
 {
     public class CustomersController : BaseController
     {
-        public IActionResult Index(string search)
+        public IActionResult Index(string search) // lists the customers, can search by name or TC no
         {
             if (!HasPermission("CanRead")) return NoPermission();
 
@@ -23,14 +23,14 @@ namespace RentalCarApp.Controllers
             }
         }
 
-        public IActionResult Create()
+        public IActionResult Create() // opens the empty form
         {
             if (!HasPermission("CanInsert")) return NoPermission();
             return View("Form", new Customer());
         }
 
         [HttpPost]
-        public IActionResult Create(Customer c)
+        public IActionResult Create(Customer c) // adds the new customer (INSERT)
         {
             if (!HasPermission("CanInsert")) return NoPermission();
             try
@@ -50,7 +50,7 @@ namespace RentalCarApp.Controllers
             }
         }
 
-        public IActionResult Edit(int id)
+        public IActionResult Edit(int id) // opens the form with the customer info
         {
             if (!HasPermission("CanUpdate")) return NoPermission();
             using (var con = Db.GetConnection())
@@ -61,7 +61,7 @@ namespace RentalCarApp.Controllers
         }
 
         [HttpPost]
-        public IActionResult Edit(Customer c)
+        public IActionResult Edit(Customer c) // saves the changes (UPDATE)
         {
             if (!HasPermission("CanUpdate")) return NoPermission();
             try
@@ -83,7 +83,7 @@ namespace RentalCarApp.Controllers
         }
 
         [HttpPost]
-        public IActionResult Delete(int id)
+        public IActionResult Delete(int id) // deletes the customer with sp_DeleteCustomer
         {
             if (!HasPermission("CanDelete")) return NoPermission();
             try

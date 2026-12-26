@@ -5,7 +5,7 @@ namespace RentalCarApp.Controllers
     // shows the 3 archive tables (filled by the triggers and sp_DeleteRental)
     public class DeletedRecordsController : BaseController
     {
-        public IActionResult Index()
+        public IActionResult Index() // lists the deleted customers, vehicles and rentals
         {
             if (!HasPermission("CanRead")) return NoPermission();
 

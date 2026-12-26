@@ -11,7 +11,7 @@ namespace RentalCarApp.Controllers
     // exports tables to csv or xlsx files
     public class ImportExportController : BaseController
     {
-        public IActionResult Index()
+        public IActionResult Index() // shows the import / export page
         {
             if (!HasPermission("CanRead")) return NoPermission();
             return View();
@@ -20,7 +20,7 @@ namespace RentalCarApp.Controllers
         // ---------------- IMPORT ----------------
 
         [HttpPost]
-        public IActionResult Import(string target, IFormFile file)
+        public IActionResult Import(string target, IFormFile file) // reads the file and inserts each row into the table
         {
             if (!HasPermission("CanInsert")) return NoPermission();
 
@@ -87,7 +87,7 @@ namespace RentalCarApp.Controllers
             return RedirectToAction("Index");
         }
 
-        private string EmptyToNull(string s)
+        private string EmptyToNull(string s) // empty text is saved as NULL
         {
             return string.IsNullOrWhiteSpace(s) ? null : s;
         }
@@ -134,7 +134,7 @@ namespace RentalCarApp.Controllers
 
         // ---------------- EXPORT ----------------
 
-        public IActionResult Export(string table, string format)
+        public IActionResult Export(string table, string format) // downloads the selected table as csv or xlsx
         {
             if (!HasPermission("CanRead")) return NoPermission();
 
