@@ -10,9 +10,10 @@
 {
     <div class="alert alert-danger">@ViewBag.Error</div>
 }
-
+//calısan alanlari
 <form method="post" asp-action="@(isNew ? "Create" : "Edit")" style="max-width: 500px">
     <input type="hidden" asp-for="EmployeeID" />
+    //zorunlu ad soyad alani
     <div class="mb-3">
         <label class="form-label">First Name</label>
         <input asp-for="FirstName" class="form-control" required />
@@ -21,10 +22,12 @@
         <label class="form-label">Last Name</label>
         <input asp-for="LastName" class="form-control" required />
     </div>
+    //istege bagli tel no
     <div class="mb-3">
         <label class="form-label">Phone</label>
         <input asp-for="Phone" class="form-control" />
     </div>
+    //zorunlu ise giris tarihi 
     <div class="mb-3">
         <label class="form-label">Hire Date</label>
         <input asp-for="HireDate" class="form-control" type="date" required />

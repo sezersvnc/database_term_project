@@ -1,3 +1,4 @@
+//model ve başlık
 @model List<Category>
 @{
     ViewData["Title"] = "Categories";
@@ -5,6 +6,7 @@
 
 <div class="d-flex justify-content-between mb-3">
     <h3>Vehicle Categories</h3>
+    //yeni katagori ekleme butonu ile forma giden 
     <a asp-action="Create" class="btn btn-success">+ New Category</a>
 </div>
 
@@ -25,6 +27,7 @@
                 <td>@c.CategoryName</td>
                 <td>@c.DailyPrice.ToString("N2") TL</td>
                 <td>
+                    //düzenleme sayfasına gider
                     <a asp-action="Edit" asp-route-id="@c.CategoryID" class="btn btn-sm btn-primary">Edit</a>
                     <form asp-action="Delete" asp-route-id="@c.CategoryID" method="post" class="d-inline" onsubmit="return confirm('Delete this category?');">
                         <button type="submit" class="btn btn-sm btn-danger">Delete</button>

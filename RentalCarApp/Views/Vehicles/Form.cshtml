@@ -1,3 +1,4 @@
+//model mod ve kategori listesi
 @model Vehicle
 @{
     bool isNew = Model.VehicleID == 0;
@@ -15,10 +16,12 @@
 <form method="post" asp-action="@(isNew ? "Create" : "Edit")" style="max-width: 600px">
     <input type="hidden" asp-for="VehicleID" />
     <div class="row">
+        //zorunlu plaka alanı ,max 15 karakter
         <div class="col-md-6 mb-3">
             <label class="form-label">Plate No</label>
             <input asp-for="PlateNo" class="form-control" required maxlength="15" />
         </div>
+        //kategori adı ve gunluk fiyat listesi
         <div class="col-md-6 mb-3">
             <label class="form-label">Category</label>
             <select asp-for="CategoryID" class="form-select" required>
@@ -28,6 +31,7 @@
                 }
             </select>
         </div>
+        //marka ve model zorunlu alanları
         <div class="col-md-6 mb-3">
             <label class="form-label">Brand</label>
             <input asp-for="Brand" class="form-control" required />
@@ -36,6 +40,7 @@
             <label class="form-label">Model</label>
             <input asp-for="Model" class="form-control" required />
         </div>
+        //model yili , renk ,km alanlari
         <div class="col-md-4 mb-3">
             <label class="form-label">Model Year</label>
             <input asp-for="ModelYear" class="form-control" type="number" min="1990" max="2030" required />
@@ -48,6 +53,7 @@
             <label class="form-label">Km</label>
             <input asp-for="Km" class="form-control" type="number" min="0" />
         </div>
+        //düzenleme modunda durum alani
         @if (!isNew)
         {
             <div class="col-md-6 mb-3">

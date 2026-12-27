@@ -7,7 +7,7 @@
     <h3>Customers</h3>
     <a asp-action="Create" class="btn btn-success">+ New Customer</a>
 </div>
-
+// arama formu yenilenme durumunda metin korunur
 <form method="get" class="row g-2 mb-3" style="max-width: 500px">
     <div class="col">
         <input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="Search by name or TC No" />
@@ -16,7 +16,7 @@
         <button type="submit" class="btn btn-outline-primary">Search</button>
     </div>
 </form>
-
+//musteri tablosu 
 <table class="table table-bordered table-striped">
     <thead class="table-dark">
         <tr>
@@ -44,6 +44,7 @@
                 <td>@c.LicenseNo</td>
                 <td>@c.CreatedDate.ToString("dd.MM.yyyy")</td>
                 <td>
+                    // edit ekranina yonlendirme ve silme
                     <a asp-action="Edit" asp-route-id="@c.CustomerID" class="btn btn-sm btn-primary">Edit</a>
                     <form asp-action="Delete" asp-route-id="@c.CustomerID" method="post" class="d-inline" onsubmit="return confirm('Delete this customer?');">
                         <button type="submit" class="btn btn-sm btn-danger">Delete</button>

@@ -2,6 +2,7 @@
 @model DataTable
 @{
     ViewData["Title"] = "Available Vehicles";
+    //acılır kategori
     var categories = (List<Category>)ViewBag.Categories;
     int? selected = ViewBag.CategoryId;
 }
@@ -11,7 +12,9 @@
 <form method="get" class="row g-2 mb-3" style="max-width: 500px">
     <div class="col">
         <select name="categoryId" class="form-select">
+            //ilk secenek all categories
             <option value="">All categories</option>
+            //sayfa yenilendiginde secili kategori kalir
             @foreach (var c in categories)
             {
                 <option value="@c.CategoryID" selected="@(selected == c.CategoryID)">@c.CategoryName</option>
@@ -22,5 +25,5 @@
         <button type="submit" class="btn btn-primary">Show</button>
     </div>
 </form>
-
+//tüm musait araclar listelenir
 <partial name="_ReportTable" model="Model" />

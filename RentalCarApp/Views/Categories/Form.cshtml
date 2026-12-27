@@ -1,4 +1,6 @@
+//model ve mod tespiti
 @model Category
+//kayit henüz dbde yoksa
 @{
     bool isNew = Model.CategoryID == 0;
     ViewData["Title"] = isNew ? "New Category" : "Edit Category";

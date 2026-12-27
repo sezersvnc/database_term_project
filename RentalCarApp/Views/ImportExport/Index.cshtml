@@ -5,25 +5,29 @@
 <h3 class="mb-3">Data Import / Export</h3>
 
 <div class="row">
+    //sol import from file
     <div class="col-md-6">
         <div class="card mb-4">
             <div class="card-header"><b>Import from file</b></div>
             <div class="card-body">
+                //dosyadan ice aktarma
                 <form method="post" asp-action="Import" enctype="multipart/form-data">
                     <div class="mb-3">
                         <label class="form-label">Table</label>
+                        //iki secenek 
                         <select name="target" class="form-select">
                             <option>Customers</option>
                             <option>Vehicles</option>
                         </select>
                     </div>
+                    //dosta secimi zorunlu tutma
                     <div class="mb-3">
                         <label class="form-label">File (.csv, .txt or .xlsx)</label>
                         <input type="file" name="file" class="form-control" accept=".csv,.txt,.xlsx" required />
                     </div>
                     <button type="submit" class="btn btn-primary">Import</button>
                 </form>
-
+                //dosya formati aciklama:ilk satir baslik,ayrac; veya,
                 <hr />
                 <p class="mb-1"><b>File format</b> (first row is the header, separator <code>;</code> or <code>,</code>):</p>
                 <p class="mb-1">Customers: <code>FirstName;LastName;TCNo;Phone;Email;LicenseNo</code></p>
@@ -32,11 +36,14 @@
         </div>
     </div>
 
+    //sag export to file
     <div class="col-md-6">
         <div class="card mb-4">
             <div class="card-header"><b>Export to file</b></div>
             <div class="card-body">
+                //disa aktarma formu
                 <form method="get" asp-action="Export">
+                    //uc secenek 
                     <div class="mb-3">
                         <label class="form-label">Table</label>
                         <select name="table" class="form-select">
@@ -46,6 +53,7 @@
                             <option>Payments</option>
                         </select>
                     </div>
+                    //format secimi
                     <div class="mb-3">
                         <label class="form-label">Format</label>
                         <select name="format" class="form-select">
@@ -53,6 +61,7 @@
                             <option value="xlsx">Excel (.xlsx)</option>
                         </select>
                     </div>
+                    //export butonu ile indirme tetikleme
                     <button type="submit" class="btn btn-success">Export</button>
                 </form>
             </div>
