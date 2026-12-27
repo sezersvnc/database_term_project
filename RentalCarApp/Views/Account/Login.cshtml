@@ -1,7 +1,7 @@
 @{
     ViewData["Title"] = "Login";
     Layout = null;
-}
+} <!--tam ekran tasarimi -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,18 +12,20 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
+    <!--iki bolmeli ekran tasarimi -->
     <div class="login-page">
+        <!-- sol kisim  -->
         <div class="login-side">
             <span class="plate plate-lg"><span class="plate-tr">TR</span><span class="plate-text">34 RENT 26</span></span>
             <p class="mt-4 mb-0" style="font-family: var(--sign); font-size: 18px; letter-spacing: 0.04em;">
                 Vehicles, customers and rentals in one place.
             </p>
         </div>
-
+        <!-- sag kisim -->
         <div class="login-form">
             <h2 class="mb-1">Sign in</h2>
             <p class="text-muted mb-4">Car Rental Management System</p>
-
+            <!--yanlis sifre hata mesaji  -->
             @if (ViewBag.Error != null)
             {
                 <div class="alert alert-danger">@ViewBag.Error</div>
@@ -33,9 +35,11 @@
                 <div class="mb-3">
                     <label class="form-label">User Name</label>
                     <input type="text" name="userName" class="form-control form-control-lg" required autofocus />
+                    <!--autofocus imlecin yerini usurname yapar  -->
                 </div>
                 <div class="mb-4">
                     <label class="form-label">Password</label>
+                    <!--required bos gonderimi engeller -->
                     <input type="password" name="password" class="form-control form-control-lg" required />
                 </div>
                 <button type="submit" class="btn btn-primary btn-lg w-100">Sign in</button>

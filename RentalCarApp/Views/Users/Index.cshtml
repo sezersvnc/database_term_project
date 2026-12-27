@@ -9,6 +9,7 @@
 </div>
 
 <table class="table table-bordered table-striped" style="max-width: 900px">
+    @* kullanici ve yetki tablosu *@
     <thead class="table-dark">
         <tr>
             <th>ID</th>
@@ -26,12 +27,14 @@
             <tr>
                 <td>@u.UserID</td>
                 <td>@u.UserName</td>
+                @* yetki gösterimleri *@
                 <td class="text-center">@(u.CanRead ? "✔" : "-")</td>
                 <td class="text-center">@(u.CanInsert ? "✔" : "-")</td>
                 <td class="text-center">@(u.CanUpdate ? "✔" : "-")</td>
                 <td class="text-center">@(u.CanDelete ? "✔" : "-")</td>
                 <td>
                     <a asp-action="Edit" asp-route-id="@u.UserID" class="btn btn-sm btn-primary">Edit</a>
+                    @* admin kullanicisini koruma *@
                     @if (u.UserName != "Admin")
                     {
                         <form asp-action="Delete" asp-route-id="@u.UserID" method="post" class="d-inline" onsubmit="return confirm('Delete this user?');">

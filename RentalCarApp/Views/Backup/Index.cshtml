@@ -1,4 +1,5 @@
 @{
+    @* veri tabanı yedekleme ve geri yukleme sayfasi *@
     ViewData["Title"] = "Backup / Restore";
     DateTime? last = ViewBag.LastBackup;
 }
@@ -12,9 +13,11 @@
         <p><b>Last backup:</b> @(last == null ? "No backup yet" : last.Value.ToString("dd.MM.yyyy HH:mm:ss"))</p>
 
         <div class="d-flex gap-2">
+            @* mevcut dbnin yedegini alir *@
             <form method="post" asp-action="Backup">
                 <button type="submit" class="btn btn-primary btn-lg">Backup</button>
             </form>
+            @* son yedekten geri yukeleme, henuz yedek yoksa buton devre disi *@
             <form method="post" asp-action="Restore" onsubmit="return confirm('All changes after the last backup will be lost. Continue?');">
                 <button type="submit" class="btn btn-warning btn-lg" @(last == null ? "disabled" : "")>Restore</button>
             </form>

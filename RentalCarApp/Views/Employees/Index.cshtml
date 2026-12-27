@@ -2,12 +2,12 @@
 @{
     ViewData["Title"] = "Employees";
 }
-
+@* ust bar *@
 <div class="d-flex justify-content-between mb-3">
     <h3>Employees</h3>
     <a asp-action="Create" class="btn btn-success">+ New Employee</a>
 </div>
-
+@* calisan tablosu *@
 <table class="table table-bordered table-striped">
     <thead class="table-dark">
         <tr>
@@ -29,6 +29,7 @@
                 <td>@e.Phone</td>
                 <td>@e.HireDate.ToString("dd.MM.yyyy")</td>
                 <td>
+                    @* edit formu ve silme islemii *@
                     <a asp-action="Edit" asp-route-id="@e.EmployeeID" class="btn btn-sm btn-primary">Edit</a>
                     <form asp-action="Delete" asp-route-id="@e.EmployeeID" method="post" class="d-inline" onsubmit="return confirm('Delete this employee?');">
                         <button type="submit" class="btn btn-sm btn-danger">Delete</button>

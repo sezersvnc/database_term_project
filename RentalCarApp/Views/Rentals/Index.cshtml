@@ -8,13 +8,13 @@
     <h3>Rentals</h3>
     <a asp-action="Create" class="btn btn-success">+ New Rental</a>
 </div>
-
+@* aktif filtre koyu, digerleri cerceveli *@
 <div class="mb-3">
     <a asp-action="Index" class="btn btn-sm @(string.IsNullOrEmpty(status) ? "btn-dark" : "btn-outline-dark")">All</a>
     <a asp-action="Index" asp-route-status="Active" class="btn btn-sm @(status == "Active" ? "btn-dark" : "btn-outline-dark")">Active</a>
     <a asp-action="Index" asp-route-status="Completed" class="btn btn-sm @(status == "Completed" ? "btn-dark" : "btn-outline-dark")">Completed</a>
 </div>
-
+@* kiralama tablosu ve veri fotmatlama *@
 <table class="table table-bordered table-striped">
     <thead class="table-dark">
         <tr>

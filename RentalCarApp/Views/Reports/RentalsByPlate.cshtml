@@ -3,7 +3,7 @@
 @{
     ViewData["Title"] = "Rental History by Plate";
 }
-
+@* plaka formu *@
 <h3>2. Rental History by Plate</h3>
 
 <form method="get" class="row g-2 mb-3" style="max-width: 500px">
@@ -14,7 +14,7 @@
         <button type="submit" class="btn btn-primary">Search</button>
     </div>
 </form>
-
+@* plaka girilip arama yapildiginda tabloyu gösterir *@
 @if (ViewBag.PlateNo != null)
 {
     <partial name="_ReportTable" model="Model" />

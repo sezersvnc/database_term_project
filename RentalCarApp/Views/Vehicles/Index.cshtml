@@ -2,21 +2,22 @@
 @{
     ViewData["Title"] = "Vehicles";
 }
-
+@* ust baslık ve arac ekleme butonu *@
 <div class="d-flex justify-content-between mb-3">
     <h3>Vehicles</h3>
     <a asp-action="Create" class="btn btn-success">+ New Vehicle</a>
 </div>
-
+@* arama formu *@
 <form method="get" class="row g-2 mb-3" style="max-width: 500px">
     <div class="col">
+        @* sayfa yenilendiğinde arama kutusundaki metni korur *@
         <input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="Search by plate or brand" />
     </div>
     <div class="col-auto">
         <button type="submit" class="btn btn-outline-primary">Search</button>
     </div>
 </form>
-
+@* arac tablosu sutunlari *@
 <table class="table table-bordered table-striped">
     <thead class="table-dark">
         <tr>
@@ -35,6 +36,7 @@
     <tbody>
         @foreach (var v in Model)
         {
+            @* durum renklerı available yesil, rented sari , maintenance gri *@
             string badge = v.Status == "Available" ? "bg-success" : v.Status == "Rented" ? "bg-warning text-dark" : "bg-secondary";
             <tr>
                 <td>@v.VehicleID</td>
@@ -47,6 +49,7 @@
                 <td>@v.CategoryName</td>
                 <td><span class="badge @badge">@v.Status</span></td>
                 <td>
+                    @* edit formuna gider ve silme islemi icin onay kutusu ile form *@
                     <a asp-action="Edit" asp-route-id="@v.VehicleID" class="btn btn-sm btn-primary">Edit</a>
                     <form asp-action="Delete" asp-route-id="@v.VehicleID" method="post" class="d-inline" onsubmit="return confirm('Delete this vehicle?');">
                         <button type="submit" class="btn btn-sm btn-danger">Delete</button>

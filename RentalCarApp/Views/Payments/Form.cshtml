@@ -11,7 +11,7 @@
 {
     <div class="alert alert-danger">@ViewBag.Error</div>
 }
-
+@* odeme formu *@
 <form method="post" asp-action="@(isNew ? "Create" : "Edit")" style="max-width: 600px">
     <input type="hidden" asp-for="PaymentID" />
     <div class="mb-3">
@@ -32,6 +32,7 @@
         <label class="form-label">Payment Date</label>
         <input asp-for="PaymentDate" class="form-control" type="date" asp-format="{0:yyyy-MM-dd}" required />
     </div>
+    @* odeme secenekleri *@
     <div class="mb-3">
         <label class="form-label">Payment Type</label>
         <select asp-for="PaymentType" class="form-select">

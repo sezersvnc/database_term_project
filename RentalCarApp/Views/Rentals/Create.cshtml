@@ -1,3 +1,4 @@
+@* form verisi rentala bagli *@
 @model Rental
 @{
     ViewData["Title"] = "New Rental";
@@ -14,6 +15,7 @@
 }
 
 <form method="post" style="max-width: 600px">
+    @* musteri secimi *@
     <div class="mb-3">
         <label class="form-label">Customer</label>
         <select asp-for="CustomerID" class="form-select" required>
@@ -24,6 +26,7 @@
             }
         </select>
     </div>
+    @* arac secimi,sadece uygun olanlar *@
     <div class="mb-3">
         <label class="form-label">Vehicle (only available ones)</label>
         <select asp-for="VehicleID" class="form-select" required>
@@ -34,6 +37,7 @@
             }
         </select>
     </div>
+    @* personel secimi *@
     <div class="mb-3">
         <label class="form-label">Employee</label>
         <select asp-for="EmployeeID" class="form-select" required>
@@ -44,6 +48,7 @@
             }
         </select>
     </div>
+    @* tarih secimi *@
     <div class="row">
         <div class="col-md-6 mb-3">
             <label class="form-label">Start Date</label>
@@ -54,6 +59,7 @@
             <input asp-for="EndDate" class="form-control" type="date" required />
         </div>
     </div>
+    @* total fiyat trigger ile hesaplanir: gun sayisi x kategori gunluk fiyat *@
     <p class="text-muted">The total price is calculated automatically (days x daily price of the category).</p>
     <button type="submit" class="btn btn-primary">Save</button>
     <a asp-action="Index" class="btn btn-secondary">Cancel</a>
